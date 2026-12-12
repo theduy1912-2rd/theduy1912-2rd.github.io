@@ -2,23 +2,57 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
   <title>Coming soon</title>
   <style>
-    :root { color-scheme: light dark; }
+    :root {
+      color-scheme: dark light;
+      --bg: #0f1115;
+      --fg: #e8eaed;
+      --muted: rgba(232, 234, 237, .7);
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --bg: #f7f8fa; --fg: #14161a; --muted: rgba(20, 22, 26, .65); }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
     body {
       margin: 0;
       min-height: 100vh;
+      min-height: 100dvh;           /* correct height on mobile browsers */
       display: grid;
       place-items: center;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: #0f1115;
-      color: #e8eaed;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       text-align: center;
-      padding: 16px;
+      /* keep content clear of notches and rounded corners */
+      padding: max(16px, env(safe-area-inset-top))
+               max(16px, env(safe-area-inset-right))
+               max(16px, env(safe-area-inset-bottom))
+               max(16px, env(safe-area-inset-left));
     }
-    h1 { font-size: 2rem; margin: 0 0 .5rem; }
-    p { margin: 0; opacity: .7; }
+
+    main { width: 100%; max-width: 40rem; }
+
+    h1 {
+      margin: 0 0 .5rem;
+      font-size: clamp(2rem, 8vw + .5rem, 4.5rem);   /* scales phone → desktop */
+      line-height: 1.1;
+      overflow-wrap: anywhere;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.5vw + .5rem, 1.35rem);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
   </style>
 </head>
 <body>
